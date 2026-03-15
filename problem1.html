@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Events Example</title>
+</head>
+<body>
+
+<h3>Form Events Demo</h3>
+
+<form id="myForm">
+  <!-- Name -->
+  <label>Name:</label><br>
+  <input type="text" id="name"><br><br>
+
+  <!-- Course -->
+  <label>Course:</label><br>
+  <select id="course">
+    <option value="">Select</option>
+    <option>JavaScript</option>
+    <option>React</option>
+  </select><br><br>
+
+  <!-- Buttons -->
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+let name = document.getElementById("name");
+let course = document.getElementById("course");
+let msg = document.getElementById("msg");
+let form = document.getElementById("myForm");
+
+/* 1️⃣ focus */
+name.addEventListener("focus", function () {
+  msg.innerHTML = "Name field focused";
+});
+
+/* 2️⃣ blur */
+name.addEventListener("blur", function () {
+  msg.innerHTML = "Name field lost focus";
+});
+
+/* 3️⃣ input */
+name.addEventListener("input", function () {
+  msg.innerHTML = "Typing: " + name.value;
+});
+
+/* 4️⃣ change */
+course.addEventListener("change", function () {
+  msg.innerHTML = "Course selected: " + course.value;
+});
+
+/* 5️⃣ keydown */
+name.addEventListener("keydown", function () {
+  msg.innerHTML = "Key pressed";
+});
+
+/* 6️⃣ keyup */
+name.addEventListener("keyup", function () {
+  msg.innerHTML = "Key released";
+});
+
+/* 7️⃣ submit */
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  msg.innerHTML = "Form Submitted Successfully";
+});
+
+/* 8️⃣ reset */
+form.addEventListener("reset", function () {
+  msg.innerHTML = "Form Reset";
+});
+</script>
+
+</body>
+</html>
